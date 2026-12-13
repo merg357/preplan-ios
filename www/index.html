@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-Incident Planner</title>
+<style>
+/* Mergify Design Standard v1 tokens (kit/web/tokens.css) — values only;
+   per-app accent seed: fire red/orange, after the captured plan document. */
+:root{
+  --bg:#0c0a09; --surface:#171210; --surface-1:#1f1713; --surface-2:#291d17; --surface-3:#37271d;
+  --on-surface:#f3e9e2; --on-variant:#c4a893; --outline:#453126;
+  --primary:#fb923c; --primary-ink:#331803; --primary-dim:rgba(251,146,60,.14);
+  --accent-grad:linear-gradient(135deg,#dc2626,#f97316 55%,#fbbf24);
+  --success:#34d399; --warning:#fbbf24;
+  --danger:#f87171; --danger-dim:rgba(248,113,113,.13); --danger-solid:#d13438; --danger-solid-ink:#ffffff;
+  --scrim:rgba(8,4,2,.62);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --page-pad:var(--sp-4); --tap-min:44px;
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-2xl:28px; --r-full:999px;
+  --el-1:0 1px 2px rgba(0,0,0,.35),0 1px 6px rgba(0,0,0,.22);
+  --el-2:0 4px 10px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.25);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fs-display:28px; --lh-display:34px; --fs-title:20px; --lh-title:26px;
+  --fs-heading:16px; --lh-heading:22px; --fs-body:15px; --lh-body:21px;
+  --fs-label:13px; --lh-label:18px; --fs-caption:12px; --lh-caption:16px;
+  --dur-1:90ms; --dur-2:160ms; --dur-3:240ms; --dur-4:320ms; --dur-5:480ms;
+  --ease-standard:cubic-bezier(0.2,0,0,1); --ease-emph-decelerate:cubic-bezier(0.05,0.7,0.1,1);
+  --ease-spring:cubic-bezier(0.34,1.35,0.44,1);
+  --nav-h:64px; --sat:0px; --sab:0px;
+}
+[data-theme="light"]{
+  --bg:#faf5f0; --surface:#ffffff; --surface-1:#f5ece4; --surface-2:#eee0d2; --surface-3:#e2cfba;
+  --on-surface:#2a1a10; --on-variant:#6d5138; --outline:#d8c2ab;
+  --primary:#ea580c; --primary-ink:#ffffff; --primary-dim:rgba(234,88,12,.12);
+  --scrim:rgba(42,26,16,.45);
+  --el-1:0 1px 2px rgba(42,26,16,.08),0 1px 6px rgba(42,26,16,.06);
+  --el-2:0 4px 10px rgba(42,26,16,.1),0 2px 4px rgba(42,26,16,.07);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scrollbar-color:var(--surface-3) var(--bg)}
+body{background:var(--bg); color:var(--on-surface); font-family:var(--font);
+  font-size:var(--fs-body); line-height:var(--lh-body); -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(var(--nav-h) + var(--sab) + 12px)}
+button{font-family:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit}
+.view{display:none; padding:calc(var(--sat) + 14px) var(--page-pad) 8px; max-width:680px; margin:0 auto}
+.view.on{display:block; animation:vin var(--dur-3) var(--ease-standard)}
+@keyframes vin{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important; transition-duration:.001s !important}
+}
+/* header / hero */
+.brand{display:flex; align-items:center; gap:12px; margin:6px 0 4px}
+.mark{width:52px; height:52px; flex:0 0 52px}
+.brand h1{font-size:23px; line-height:29px; font-weight:700; letter-spacing:.2px}
+.brand .sub{color:var(--on-variant); font-size:var(--fs-label); line-height:var(--lh-label)}
+.hero{background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-2xl);
+  padding:22px 20px; margin:14px 0; box-shadow:var(--el-2); position:relative; overflow:hidden}
+.hero::before{content:""; position:absolute; inset:-40% -20% auto auto; width:280px; height:280px;
+  border-radius:50%; background:radial-gradient(circle, rgba(249,115,22,.22), transparent 65%)}
+.hero h2{font-size:var(--fs-display); line-height:var(--lh-display); font-weight:700; margin-bottom:8px; position:relative}
+.hero p{color:var(--on-variant); position:relative}
+.card{background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-lg);
+  padding:16px; margin:12px 0; box-shadow:var(--el-1)}
+.card h3{font-size:var(--fs-heading); line-height:var(--lh-heading); margin-bottom:6px}
+.card p{color:var(--on-variant)}
+.card p + p{margin-top:8px}
+.sec{font-size:var(--fs-label); font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--on-variant); margin:22px 0 8px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--tap-min);
+  padding:10px 18px; border-radius:var(--r-full); border:1px solid var(--outline);
+  background:var(--surface-2); color:var(--on-surface); font-size:var(--fs-body); font-weight:600;
+  transition:transform var(--dur-1) var(--ease-standard), background var(--dur-2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent-grad); color:#fff7ed; border-color:transparent}
+.btn.block{display:flex; width:100%}
+.btn.danger{background:var(--danger-dim); color:var(--danger); border-color:transparent}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.sm{min-height:38px; padding:6px 14px; font-size:var(--fs-label)}
+/* nav */
+.tabbar{position:fixed; left:0; right:0; bottom:0; height:calc(var(--nav-h) + var(--sab));
+  padding-bottom:var(--sab); background:var(--surface); border-top:1px solid var(--outline);
+  display:flex; z-index:40}
+.tabbar button{flex:1; background:none; border:0; color:var(--on-variant); font-size:11px; font-weight:700;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:var(--nav-h)}
+.tabbar button svg{width:23px; height:23px}
+.tabbar button.sel{color:var(--primary)}
+.backbar{display:flex; align-items:center; margin-bottom:6px}
+.backbtn{display:inline-flex; align-items:center; gap:2px; min-height:var(--tap-min); padding:6px 12px 6px 4px;
+  background:none; border:0; color:var(--primary); font-size:var(--fs-body); font-weight:700}
+.backbtn svg{width:22px; height:22px}
+/* lists, rows, forms */
+.row{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--surface);
+  border:1px solid var(--outline); border-radius:var(--r-lg); padding:14px 16px; margin:8px 0; color:var(--on-surface)}
+.row .grow{flex:1; min-width:0}
+.row .meta{color:var(--on-variant); font-size:var(--fs-label)}
+.row svg.chev{width:20px; height:20px; color:var(--on-variant); flex:0 0 20px}
+.sess{display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--outline);
+  border-radius:var(--r-lg); padding:12px 14px; margin:8px 0}
+.sess .grow{flex:1; min-width:0}
+.sess .meta{color:var(--on-variant); font-size:var(--fs-label)}
+.iconbtn{min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  background:none; border:0; color:var(--on-variant); border-radius:var(--r-md)}
+.iconbtn svg{width:20px; height:20px}
+.statgrid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:12px 0}
+.stat{background:var(--surface); border:1px solid var(--outline); border-radius:var(--r-lg); padding:12px 10px; text-align:center}
+.stat .n{font-size:22px; font-weight:800}
+.stat .l{font-size:11px; color:var(--on-variant); font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.field{margin:12px 0}
+.field label{display:block; font-size:var(--fs-label); font-weight:700; color:var(--on-variant); margin-bottom:6px}
+.field input[type=text],.field input[type=tel],.field input[type=number],.field select,.field textarea{
+  width:100%; min-height:48px; background:var(--surface-2); border:1px solid var(--outline);
+  border-radius:var(--r-md); color:var(--on-surface); font-size:var(--fs-body); padding:10px 12px}
+.field textarea{min-height:74px; resize:vertical}
+.frow{display:flex; gap:10px}
+.frow .field{flex:1; min-width:0}
+.searchrow{display:flex; gap:10px; margin:10px 0}
+.searchrow input{flex:1; min-width:0; min-height:48px; background:var(--surface-2); border:1px solid var(--outline);
+  border-radius:var(--r-md); color:var(--on-surface); font-size:var(--fs-body); padding:10px 12px}
+.kv{display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--outline)}
+.kv:last-child{border-bottom:0}
+.kv .k{flex:0 0 42%; color:var(--on-variant); font-size:var(--fs-label); font-weight:700}
+.kv .v{flex:1; min-width:0; white-space:pre-wrap; overflow-wrap:break-word}
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -4px; padding:0 4px}
+.tblwrap table{min-width:540px}
+table.dt{width:100%; border-collapse:collapse; font-size:var(--fs-label)}
+table.dt th{text-align:left; color:var(--on-variant); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  padding:6px 6px; border-bottom:2px solid var(--outline)}
+table.dt td{padding:7px 6px; border-bottom:1px solid var(--outline); vertical-align:top; overflow-wrap:break-word}
+table.dt tr:last-child td{border-bottom:0}
+.flowbig{font-size:26px; font-weight:800; color:var(--primary)}
+.protag{font-size:10px; font-weight:800; letter-spacing:.08em; background:var(--warning); color:#231a00;
+  border-radius:var(--r-full); padding:2px 7px; vertical-align:2px; margin-left:6px}
+.freetag{font-size:10px; font-weight:800; letter-spacing:.08em; background:var(--primary-dim); color:var(--primary);
+  border-radius:var(--r-full); padding:2px 7px; vertical-align:2px; margin-left:6px}
+.status-line{font-size:var(--fs-label); margin:8px 0 0; min-height:18px; color:var(--on-variant)}
+.status-line.err{color:var(--danger)}
+.status-line.ok{color:var(--success)}
+ol.howto{margin:8px 0 0 20px; color:var(--on-variant)}
+ol.howto li{margin:6px 0}
+ol.howto b{color:var(--on-surface)}
+.guide-sec{margin:14px 0}
+.guide-sec h4{font-size:var(--fs-heading); margin-bottom:4px}
+.guide-sec p{color:var(--on-variant)}
+.toast{position:fixed; left:50%; bottom:calc(var(--nav-h) + var(--sab) + 18px); transform:translateX(-50%) translateY(20px);
+  background:var(--surface-3); color:var(--on-surface); padding:11px 18px; border-radius:var(--r-full);
+  font-size:var(--fs-label); font-weight:600; opacity:0; pointer-events:none; transition:all var(--dur-3) var(--ease-standard);
+  z-index:60; box-shadow:var(--el-2); max-width:88vw; text-align:center}
+.toast.show{opacity:1; transform:translateX(-50%)}
+.small{font-size:var(--fs-label); color:var(--on-variant)}
+.center{text-align:center}
+.mt{margin-top:14px}
+.hidden{display:none !important}
+.planhead{background:linear-gradient(135deg,#991b1b,#c2410c); border-radius:var(--r-2xl);
+  padding:20px; margin:12px 0; color:#fff7ed; box-shadow:var(--el-2)}
+.planhead h2{font-size:24px; line-height:30px; margin-bottom:4px}
+.planhead .addr{opacity:.92; font-size:var(--fs-label)}
+.quick{background:var(--surface-1); border:1px solid var(--primary); border-radius:var(--r-lg);
+  padding:16px; margin:12px 0; box-shadow:var(--el-1)}
+.quick h3{color:var(--primary)}
+.dynrow{background:var(--surface-1); border:1px solid var(--outline); border-radius:var(--r-md); padding:10px 12px; margin:8px 0}
+.dynrow .field{margin:6px 0}
+.toggle .sw::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+  background:var(--on-surface); transition:transform var(--dur-2) var(--ease-standard)}
+.toggle[aria-checked="true"] .sw{background:var(--primary)}
+.toggle[aria-checked="true"] .sw::after{transform:translateX(22px); background:#fff}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME / LANDING ============ -->
+<section class="view" id="v-home">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><rect x="6" y="6" width="96" height="96" rx="22" fill="#7f1d1d"/><path d="M54 18c3 10-8 14-8 24a8 9 0 0 0 16 0c0-3-2-5-3-7 6 3 11 9 11 17a16 17 0 0 1-32 0c0-14 12-20 16-34z" fill="#f97316"/><path d="M30 76h48M30 85h34" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/></svg>
+    <div><h1>Pre-Incident Planner</h1><div class="sub">Fire-service preplans — built before the tones drop</div></div>
+  </div>
+  <div class="hero">
+    <h2>Know the building before you roll up.</h2>
+    <p>Pre-Incident Planner builds real pre-incident plans on your phone: the occupancy, the construction, where the Knox Box hangs, where the water, gas and electric shut off, what's hazardous inside, where the hydrants are — and the NFA fire-flow math worked out for you. No account, no cloud, no subscription. It works completely offline, and every plan stays on your phone.</p>
+    <div class="chiprow" style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+      <button class="btn primary" id="cta-plans">See my plans</button>
+      <button class="btn" id="cta-guide">How it works</button>
+    </div>
+  </div>
+  <div class="statgrid" id="home-stats">
+    <div class="stat"><div class="n" id="hs-plans">0</div><div class="l">Plans</div></div>
+    <div class="stat"><div class="n" id="hs-hydrants">0</div><div class="l">Hydrants logged</div></div>
+    <div class="stat"><div class="n" id="hs-hazmat">0</div><div class="l">Hazmat rows</div></div>
+  </div>
+  <div class="card">
+    <h3>What Pre-Incident Planner does, in plain words</h3>
+    <p>A pre-incident plan (a preplan) is the homework a fire department does on a building <i>before</i> it ever catches fire: who owns it, how it's built, how you get in, what shuts the utilities off, what inside can hurt you, and how much water a fire there will take. Crews study the plan on the way, so the first decisions on scene are informed ones.</p>
+    <p>You build each plan by walking the occupancy and filling in the sections — business information, construction, access and Knox Box, utility shutoffs, hazardous materials with their UN numbers, and hydrants with their flow rates. The app does the fire-flow arithmetic for you: enter the building's length, width, floors and construction factor and it works out the required fire flow with the NFA formula, plus the 25 / 50 / 75 / 100% involvement table.</p>
+    <p>Every plan opens with a Quick Initial Reference — the handful of facts the first-due officer wants in the first thirty seconds: construction, sprinkler, Knox Box, key holder, required fire flow, nearest hydrant, staging, and the top hazard. With Pro, any plan exports as a clean PDF in the standard preplan document layout, ready to print for the binder or attach to your records system.</p>
+    <p><b>The crew facts, straight:</b> engine crews are led by a lieutenant; the captain serves as the safety officer. This app is a planning tool built to support your department's preplan program (NFPA 1620 is the standard behind it) — it does not replace your SOPs, and a plan is only as good as the walk-through behind it. Verify shutoffs, Knox Boxes and hydrants in person, and keep plans current.</p>
+  </div>
+  <div class="card">
+    <h3>Free vs Pro — the honest split</h3>
+    <p><b>Free, forever:</b> up to 3 complete plans with the full editor — every section, every hazmat and hydrant row — the full plan view with Quick Initial Reference, the automatic NFA fire-flow calculation and involvement table, the worked example plan, and JSON backup/restore of everything. Your safety data is never held hostage: backup and restore are free, always.</p>
+    <p><b>Pro — $0.99, once:</b> unlimited plans, PDF export of any plan in the standard document layout, and duplicate-a-plan as a template for the next occupancy. One payment, yours for good — no subscription, no trial, no account.</p>
+    <button class="btn mt" id="cta-pro">See Pro</button>
+  </div>
+  <div class="card">
+    <h3>How to use Pre-Incident Planner</h3>
+    <ol class="howto">
+      <li><b>Open the Plans tab</b> and tap New plan — or start from the worked example to see a finished plan first.</li>
+      <li><b>Walk the occupancy</b> and fill in each section: business, construction, access, shutoffs, hazmat, hydrants.</li>
+      <li><b>Enter the building size</b> — length, width, floors and the construction factor — and the fire flow works itself out.</li>
+      <li><b>Open the plan</b> any time to read the Quick Initial Reference and the full document.</li>
+      <li><b>Export the PDF</b> (Pro) for the station binder or your records system.</li>
+      <li><b>Back up from More</b> — one JSON file holds every plan, and restore is free.</li>
+    </ol>
+  </div>
+  <p class="small center mt">Pre-Incident Planner v1.0.0 · Mergify Studios · Works fully offline</p>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="view" id="v-plans">
+  <h2 style="font-size:var(--fs-title)">Plans</h2>
+  <p class="small">Your pre-incident plans, on this phone only. Nothing is uploaded, ever.</p>
+  <div class="searchrow">
+    <input type="text" id="plan-search" placeholder="Search name or address…" autocomplete="off">
+  </div>
+  <div id="plan-list"></div>
+  <div id="plans-empty" class="card hidden">
+    <h3>No plans yet</h3>
+    <p>Build your first preplan from a walk-through, or load the worked example — a complete warehouse plan with the fire-flow math done — to see exactly what a finished plan looks like.</p>
+    <button class="btn mt" id="btn-example2">Load the worked example</button>
+  </div>
+  <button class="btn primary block mt" id="btn-new-plan" style="min-height:54px; font-size:17px">+ New plan</button>
+  <p class="small center mt" id="plans-count"></p>
+</section>
+
+<!-- ============ PLAN VIEW ============ -->
+<section class="view" id="v-planview">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Plans</span></button></div>
+  <div id="pv-body"></div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px">
+    <button class="btn primary" id="pv-edit">Edit plan</button>
+    <button class="btn" id="pv-pdf">Export PDF <span class="protag">PRO</span></button>
+    <button class="btn" id="pv-dup">Duplicate <span class="protag">PRO</span></button>
+  </div>
+  <button class="btn danger block mt" id="pv-delete">Delete this plan</button>
+</section>
+
+<!-- ============ PLAN EDITOR ============ -->
+<section class="view" id="v-editor">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)" id="ed-title">New plan</h2>
+  <p class="small">Fill in what the walk-through showed you. Only the business name is required — a partial plan you can read beats a perfect one you never wrote.</p>
+
+  <div class="sec">Business information</div>
+  <div class="field"><label for="f-name">Business / occupancy name *</label><input type="text" id="f-name" maxlength="90" placeholder="e.g. Lakeside Distribution Center"></div>
+  <div class="field"><label for="f-address">Address</label><input type="text" id="f-address" maxlength="140" placeholder="Street, city, state, ZIP"></div>
+  <div class="frow">
+    <div class="field"><label for="f-phone1">Phone — primary</label><input type="tel" id="f-phone1" maxlength="30"></div>
+    <div class="field"><label for="f-phone2">Phone — secondary</label><input type="tel" id="f-phone2" maxlength="30"></div>
+  </div>
+  <div class="field"><label for="f-occtype">Occupancy type</label><input type="text" id="f-occtype" maxlength="90" placeholder="e.g. Warehouse / Light distribution center"></div>
+  <div class="field"><label for="f-occgroup">Occupancy hazard group</label>
+    <select id="f-occgroup">
+      <option value="">— not recorded —</option>
+      <option>Light Hazard</option>
+      <option>Ordinary Hazard Group 1</option>
+      <option>Ordinary Hazard Group 2</option>
+      <option>Extra Hazard Group 1</option>
+      <option>Extra Hazard Group 2</option>
+    </select></div>
+  <div class="frow">
+    <div class="field"><label for="f-keyholder">Key holder</label><input type="text" id="f-keyholder" maxlength="60" placeholder="Name / role"></div>
+    <div class="field"><label for="f-keyphone">Key holder phone</label><input type="tel" id="f-keyphone" maxlength="30"></div>
+  </div>
+
+  <div class="sec">Building construction</div>
+  <div class="field"><label for="f-construction">Construction type</label>
+    <select id="f-construction">
+      <option value="">— not recorded —</option>
+      <option>Tilt-up concrete</option>
+      <option>Fire-resistive (Type I)</option>
+      <option>Noncombustible (Type II)</option>
+      <option>Ordinary — masonry / joist (Type III)</option>
+      <option>Heavy timber (Type IV)</option>
+      <option>Wood frame (Type V)</option>
+      <option>Metal building</option>
+      <option>Other</option>
+    </select></div>
+  <div class="field"><label for="f-roof">Roof</label><input type="text" id="f-roof" maxlength="90" placeholder="e.g. Steel deck with EPDM membrane"></div>
+  <div class="frow">
+    <div class="field"><label for="f-len">Length (ft)</label><input type="number" id="f-len" min="0" max="100000" inputmode="decimal" placeholder="200"></div>
+    <div class="field"><label for="f-wid">Width (ft)</label><input type="number" id="f-wid" min="0" max="100000" inputmode="decimal" placeholder="150"></div>
+    <div class="field"><label for="f-floors">Floors</label><input type="number" id="f-floors" min="0" max="200" inputmode="numeric" placeholder="1"></div>
+  </div>
+  <p class="small" id="ed-area">Floor area: —</p>
+  <div class="field"><label for="f-sprinkler">Sprinkler / protection</label>
+    <select id="f-sprinkler">
+      <option value="">— not recorded —</option>
+      <option>ESFR</option>
+      <option>Wet pipe</option>
+      <option>Dry pipe</option>
+      <option>Pre-action</option>
+      <option>Deluge</option>
+      <option>Foam system</option>
+      <option>None</option>
+      <option>Other</option>
+    </select></div>
+  <div class="frow">
+    <div class="field"><label for="f-fireload">Main fire load</label><input type="text" id="f-fireload" maxlength="90" placeholder="e.g. Rack storage, mixed commodities"></div>
+    <div class="field"><label for="f-roofaccess">Roof access</label><input type="text" id="f-roofaccess" maxlength="90" placeholder="e.g. Interior stair, B side"></div>
+  </div>
+
+  <div class="sec">Access &amp; staging</div>
+  <div class="field"><label for="f-access">Access points</label><textarea id="f-access" maxlength="600" placeholder="Main entrance (south) • Dock doors 1-8 (west) • Emergency exit (north)"></textarea></div>
+  <div class="field"><label for="f-knox">Knox Box location</label><input type="text" id="f-knox" maxlength="120" placeholder="e.g. Front entrance, right of main door"></div>
+  <div class="field"><label for="f-staging">Staging area</label><input type="text" id="f-staging" maxlength="180" placeholder="e.g. Front parking lot (south side)"></div>
+
+  <div class="sec">Utilities &amp; shutoffs</div>
+  <div class="field"><label for="f-shut-elec">Electrical shutoff</label><input type="text" id="f-shut-elec" maxlength="140" placeholder="e.g. Main panel, southeast corner"></div>
+  <div class="field"><label for="f-shut-gas">Gas shutoff</label><input type="text" id="f-shut-gas" maxlength="140" placeholder="e.g. North side, near meter"></div>
+  <div class="field"><label for="f-shut-water">Water shutoff</label><input type="text" id="f-shut-water" maxlength="140" placeholder="e.g. Main valve, front entrance"></div>
+
+  <div class="sec">Hazardous materials</div>
+  <p class="small">One row per material. Guide # is the Emergency Response Guidebook number; DOT # is the UN/NA number.</p>
+  <div id="hazmat-rows"></div>
+  <button class="btn block mt" id="btn-add-hazmat">+ Add hazmat row</button>
+
+  <div class="sec">Hydrants</div>
+  <div id="hydrant-rows"></div>
+  <button class="btn block mt" id="btn-add-hydrant">+ Add hydrant</button>
+
+  <div class="sec">Fire flow (NFA)</div>
+  <div class="card">
+    <p>The NFA formula: <b>C = 18 × F × A ÷ 100</b> — A is the floor area in square feet, F is the construction factor. The involvement table is the floor area ÷ 3, split by the percentage of the building involved.</p>
+    <div class="field"><label for="f-factor">Construction factor F</label><input type="number" id="f-factor" min="0.1" max="5" step="0.25" inputmode="decimal" placeholder="1.5"></div>
+    <p id="ed-flow" style="color:var(--on-surface)">Enter length, width and floors to see the fire flow.</p>
+  </div>
+
+  <div class="sec">Additional information</div>
+  <div class="field"><label for="f-hazards">Hazards to avoid</label><textarea id="f-hazards" maxlength="600" placeholder="e.g. Stay clear of rack B-3 during fire"></textarea></div>
+  <div class="frow">
+    <div class="field"><label for="f-aed">AED location</label><input type="text" id="f-aed" maxlength="120"></div>
+    <div class="field"><label for="f-heli">Helicopter pad</label><input type="text" id="f-heli" maxlength="120"></div>
+  </div>
+  <div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" maxlength="1200" placeholder="Anything else the first-due crew should know"></textarea></div>
+
+  <p class="status-line err" id="ed-err"></p>
+  <button class="btn primary block mt" id="ed-save" style="min-height:54px; font-size:17px">Save plan</button>
+  <button class="btn danger block mt hidden" id="ed-delete">Delete this plan</button>
+</section>
+
+<!-- ============ MORE ============ -->
+<section class="view" id="v-more">
+  <h2 style="font-size:var(--fs-title)">More</h2>
+  <div class="card" id="pro-state-card">
+    <h3 id="pro-state-title">Pre-Incident Planner is Free</h3>
+    <p id="pro-state-sub">Pro adds unlimited plans, PDF export and plan duplication — $0.99 once, no subscription.</p>
+    <div id="pro-buy-row">
+      <button class="btn primary mt" id="btn-buy">Unlock Pro — $0.99</button>
+      <button class="btn mt" id="btn-restore">Restore purchase</button>
+      <p class="status-line" id="buy-status"></p>
+    </div>
+  </div>
+  <div class="sec">Department</div>
+  <div class="card">
+    <p>Your department's name prints at the top of every exported PDF, the way it does on a paper preplan.</p>
+    <div class="field"><label for="dept-name">Department name</label><input type="text" id="dept-name" maxlength="80" placeholder="e.g. Rickytown Fire Control District"></div>
+    <button class="btn" id="dept-save">Save department name</button>
+    <p class="status-line" id="dept-status"></p>
+  </div>
+  <button class="row" id="row-guide"><div class="grow"><b>Guide</b><div class="meta">Every section of a preplan, and the fire-flow math, in plain words</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="sec">Your data</div>
+  <div class="card">
+    <p>Every plan lives only on this phone. Back up to one JSON file you own — backup and restore are free, always.</p>
+    <button class="btn block mt" id="btn-backup">Back up everything (JSON)</button>
+    <label class="btn block mt" for="restore-file" style="cursor:pointer">Restore a backup</label>
+    <input type="file" id="restore-file" accept=".json,application/json" class="hidden">
+    <p class="small mt" id="restore-status"></p>
+  </div>
+  <div class="sec">Settings</div>
+  <div class="card" style="padding:4px 16px">
+    <button class="toggle" id="tg-theme" role="switch" aria-checked="false" style="display:flex; align-items:center; gap:12px; width:100%; background:none; border:0; color:var(--on-surface); padding:12px 0; text-align:left"><div class="grow" style="flex:1"><b>Light theme</b><div class="meta" style="color:var(--on-variant); font-size:var(--fs-label)">Dark is the default, and easier at night</div></div><span class="sw" style="width:52px; height:30px; border-radius:var(--r-full); background:var(--surface-3); position:relative; flex:0 0 52px"></span></button>
+  </div>
+  <div class="sec">About</div>
+  <div class="card">
+    <p>Pre-Incident Planner · version 1.0.1 · by Mergify Studios.</p>
+    <p>Your plans and settings live only on this phone. The app holds no internet permission, shows no ads, and has no account or tracking.</p>
+    <p>A preplan supports the crew; it never replaces the walk-through, your department's SOPs, or the officer's judgment on scene. Engine crews are led by a lieutenant; the captain serves as safety officer.</p>
+  </div>
+  <button class="btn danger block mt" id="btn-erase">Erase all my data</button>
+  <p class="small center mt">Erasing removes every plan and setting from this phone. A Pro purchase can be restored afterwards from the App Store.</p>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="view" id="v-guide">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)">Guide</h2>
+  <div class="guide-sec"><h4>What a preplan is</h4><p>A pre-incident plan is the documented homework on a building, done before an emergency: NFPA 1620 is the standard behind the practice. The plan answers, in advance, the questions the first-due crew will ask on arrival — how do we get in, what's inside, what can hurt us, where is the water, and how much water will this take. This app holds that document on your phone, fully offline.</p></div>
+  <div class="guide-sec"><h4>Quick Initial Reference</h4><p>Every plan opens with it: construction, sprinkler protection, Knox Box, key holder, required fire flow and the 25%-involved flow, the nearest hydrant, staging, and the top hazard. It is the thirty-second brief for the officer in the front seat — everything else in the plan is the detail behind it.</p></div>
+  <div class="guide-sec"><h4>Business information</h4><p>The occupancy's name, address, phones, type and hazard group, and the key holder — the person who can open the building and answer for what's inside at 3 a.m. Keep the key holder current; a stale contact is the most common way a preplan fails.</p></div>
+  <div class="guide-sec"><h4>Construction</h4><p>How the building is built drives how it burns and how it falls down. Construction type, roof build-up, dimensions, floors, sprinkler protection, main fire load and roof access all feed the crew's expectations — and the dimensions feed the fire-flow math below.</p></div>
+  <div class="guide-sec"><h4>Access, Knox Box, staging</h4><p>Every way in, where the Knox Box hangs, and where apparatus should stage. Record what you verified on the walk-through, not what the site plan promised.</p></div>
+  <div class="guide-sec"><h4>Utility shutoffs</h4><p>Electrical, gas and water — with locations plain enough to act on in the dark ("main panel, southeast corner" beats "electrical room"). Crews shut utilities early; make them findable.</p></div>
+  <div class="guide-sec"><h4>Hazardous materials</h4><p>One row per material: name, quantity, location, the Emergency Response Guidebook guide number, water reactivity, and the UN/DOT number. The worked example carries propylene glycol (UN1866, Guide 128), aerosol cans (UN1950, Guide 126) and lithium-ion batteries (UN3480, Guide 147) — the three rows a warehouse walk-through actually finds.</p></div>
+  <div class="guide-sec"><h4>Hydrants</h4><p>Each hydrant gets a label, a location a driver can find at night, and its flow in GPM. Compare the total against the required fire flow: if the street can't supply the math, the plan should say so before the fire does.</p></div>
+  <div class="guide-sec"><h4>The fire-flow math (NFA)</h4><p>Required fire flow uses the NFA formula from the captured plan document: <b>C = 18 × F × A ÷ 100</b>, where A is the floor area in square feet (length × width × floors) and F is the construction factor. The worked example: a 200 ft × 150 ft single-floor warehouse is 30,000 sq ft; with F = 1.5, C = 18 × 1.5 × 30,000 ÷ 100 = <b>8,100 GPM</b>. The involvement table is the floor area ÷ 3 — 10,000 GPM for that building — split by involvement: 25% = 2,500, 50% = 5,000, 75% = 7,500, 100% = 10,000 GPM. The 25% figure is the guide for the minimum water supply for the area involved. The app computes both the moment you enter the dimensions and factor.</p></div>
+  <div class="guide-sec"><h4>Plans, free and Pro</h4><p>Free covers 3 complete plans with every section, the full plan view, the fire-flow math, the worked example, and backup/restore. Pro ($0.99, once) removes the plan limit and adds PDF export — the plan laid out as the standard preplan document, with your department's name at the top — and duplicate-a-plan, for using a finished plan as the template for the next occupancy.</p></div>
+  <div class="guide-sec"><h4>Pro</h4><p>Pro is a single $0.99 purchase — no subscription, ever. Buy it once on the Pro screen or in More and it turns Pro on permanently on this device. Restoring purchases brings a purchase back on a new phone; a backup file never carries a purchase.</p></div>
+  <div class="guide-sec"><h4>Your data</h4><p>Plans live only on this phone — the app holds no internet permission. Backup writes every plan and your settings as one JSON file; restore reads a backup back in, checks it completely before replacing anything, and a broken file changes nothing. Erase, in More, removes everything.</p></div>
+</section>
+
+<!-- ============ PRO ============ -->
+<section class="view" id="v-pro">
+  <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+  <h2 style="font-size:var(--fs-title)">Pre-Incident Planner Pro</h2>
+  <div class="card">
+    <h3>What Pro adds</h3>
+    <p>• <b>Unlimited plans</b> — a whole first-due district, not three buildings.<br>• <b>PDF export</b> — any plan laid out as the standard preplan document, ready for the binder or your records system.<br>• <b>Duplicate a plan</b> — start the next occupancy from a finished one.</p>
+    <p>Free is a working tool, not a demo: 3 complete plans, every section, the fire-flow math, the worked example, and backup/restore are free forever. Your safety data is never paywalled.</p>
+  </div>
+  <div class="card">
+    <h3>$0.99 — once</h3>
+    <p>No subscription, no trial, no renewal. Pay once and Pro is yours on this Apple account for good.</p>
+    <button class="btn primary block mt" id="btn-buy2">Unlock Pro — $0.99</button>
+    <button class="btn block mt" id="btn-restore2">Restore purchase</button>
+    <p class="status-line" id="buy-status2"></p>
+  </div>
+</section>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button data-tab="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></svg>Plans</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>More</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= Pre-Incident Planner (v1.0.0) =================
+   Single-file offline app. All data in localStorage. No network, ever.
+   Plans are created, edited and stored on-device; fire flow uses the
+   NFA formula from the captured preplan document:
+   C = 18 x F x A / 100, involvement = (A / 3) x percent involved.      */
+const $ = (id)=>document.getElementById(id);
+const LS='preplan_v1', LSPRO='preplan_pro';
+const FREE_PLAN_LIMIT = 3;
+
+
+/* ---------- state ---------- */
+let S = load();
+let isPro = false;
+function uid(){ return 'x' + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36); }
+function defState(){ return { plans:[], settings:{ dept:'', theme:'dark' } }; }
+function blankPlan(){ return { id: uid(), created: Date.now(), updated: Date.now(),
+  name:'', address:'', phone1:'', phone2:'', occType:'', occGroup:'', keyHolder:'', keyPhone:'',
+  construction:'', roof:'', lenFt:0, widFt:0, floors:0, sprinkler:'', fireLoad:'', roofAccess:'',
+  access:'', knox:'', staging:'', shutElec:'', shutGas:'', shutWater:'',
+  hazmat:[], hydrants:[], factor:1.5, hazards:'', aed:'', heli:'', notes:'' }; }
+function num(v, max){ v = Number(v); if(!isFinite(v) || v < 0) return 0; return Math.min(max || 1e9, v); }
+function str(v, max){ return (typeof v === 'string') ? v.slice(0, max || 600) : ''; }
+function cleanHaz(r){ if(!r || typeof r !== 'object') return null;
+  const o = { chem: str(r.chem,120), qty: str(r.qty,60), loc: str(r.loc,120),
+    guide: str(r.guide,30), h2o: str(r.h2o,120), dot: str(r.dot,30) };
+  return (o.chem || o.qty || o.loc || o.guide || o.h2o || o.dot) ? o : null; }
+function cleanHyd(r){ if(!r || typeof r !== 'object') return null;
+  const o = { label: str(r.label,20), loc: str(r.loc,160), flow: num(r.flow, 100000) };
+  return (o.label || o.loc || o.flow) ? o : null; }
+function cleanPlan(p){
+  if(!p || typeof p !== 'object' || typeof p.name !== 'string' || !p.name.trim()) return null;
+  const b = blankPlan();
+  b.id = (typeof p.id === 'string' && p.id) ? p.id : uid();
+  b.created = num(p.created, 9e15) || Date.now(); b.updated = num(p.updated, 9e15) || b.created;
+  ['name','address','phone1','phone2','occType','occGroup','keyHolder','keyPhone','construction',
+   'roof','sprinkler','fireLoad','roofAccess','access','knox','staging','shutElec','shutGas',
+   'shutWater','hazards','aed','heli','notes'].forEach(k=>{ b[k] = str(p[k], k==='notes' ? 1200 : 600); });
+  b.name = b.name.slice(0, 90);
+  b.lenFt = num(p.lenFt, 100000); b.widFt = num(p.widFt, 100000); b.floors = Math.floor(num(p.floors, 200));
+  b.factor = num(p.factor, 5) || 1.5;
+  b.hazmat = Array.isArray(p.hazmat) ? p.hazmat.map(cleanHaz).filter(Boolean).slice(0, 40) : [];
+  b.hydrants = Array.isArray(p.hydrants) ? p.hydrants.map(cleanHyd).filter(Boolean).slice(0, 40) : [];
+  return b;
+}
+function norm(d){
+  const o = defState();
+  if(d && Array.isArray(d.plans)) o.plans = d.plans.map(cleanPlan).filter(Boolean);
+  const st = (d && d.settings) || {};
+  o.settings = { dept: str(st.dept, 80), theme: st.theme === 'light' ? 'light' : 'dark' };
+  return o;
+}
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && Array.isArray(d.plans)) return norm(d); }catch(e){}
+  return defState();
+}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+function planById(id){ return S.plans.find(p=>p.id===id) || null; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+function fmtN(n){ return Math.round(n).toLocaleString('en-US'); }
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
+
+/* ---------- fire flow (NFA, per the captured document) ----------
+   Required fire flow  C = 18 x F x A / 100   (A = floor area, sq ft)
+   Involvement table   (A / 3) x percent involved                    */
+function areaOf(p){ return (p.lenFt > 0 && p.widFt > 0 && p.floors > 0) ? p.lenFt * p.widFt * p.floors : 0; }
+function fireFlow(p){
+  const area = areaOf(p);
+  if(!area) return null;
+  const base = area / 3;
+  return { area, factor: p.factor || 1.5,
+    rff: 18 * (p.factor || 1.5) * area / 100, base,
+    inv25: base * 0.25, inv50: base * 0.50, inv75: base * 0.75, inv100: base };
+}
+function nearestHydrant(p){
+  let best = null;
+  p.hydrants.forEach(h=>{ if(h.flow > 0 && (!best || h.flow > best.flow)) best = h; });
+  return best;
+}
+function hydrantTotal(p){ return p.hydrants.reduce((a,h)=>a + (h.flow || 0), 0); }
+
+/* ---------- the worked example (from the captured Base44 plan) ---------- */
+function examplePlan(){
+  const p = blankPlan();
+  p.name = 'Lakeside Distribution Center';
+  p.address = '1201 Lakeview Commerce Pkwy, Clermont, FL 34747';
+  p.phone1 = '(352) 555-0100'; p.phone2 = '(352) 555-0199';
+  p.occType = 'Warehouse / Light distribution center';
+  p.occGroup = 'Ordinary Hazard Group 2';
+  p.keyHolder = 'Marcus Rivera'; p.keyPhone = '(352) 555-0102';
+  p.construction = 'Tilt-up concrete'; p.roof = 'Built-up membrane';
+  p.lenFt = 200; p.widFt = 150; p.floors = 1; p.sprinkler = 'ESFR';
+  p.access = 'Main entrance (south) • Dock doors 1-8 (west) • Emergency exit (north)';
+  p.knox = 'Front entrance, right of main door';
+  p.staging = 'Front parking lot (south side) behind gate — coordinate with security to open gate';
+  p.shutElec = 'Main panel, southeast corner'; p.shutGas = 'North side, near meter'; p.shutWater = 'Main valve, front entrance';
+  p.hazmat = [
+    { chem:'Propylene glycol (antifreeze concentrate)', qty:'200 gallons', loc:'Storage rack B-3', guide:'128', h2o:'Low reactivity', dot:'UN1866' },
+    { chem:'Aerosol cans (assorted cleaners)', qty:'50 boxes', loc:'Storage rack C-1', guide:'126', h2o:'Flammable contents; avoid heat', dot:'UN1950' },
+    { chem:'Lithium-ion batteries (replacement inventory)', qty:'20 pallets', loc:'Secure battery room near office', guide:'147', h2o:'Water reactivity low, thermal runaway risk', dot:'UN3480' }
+  ];
+  p.hydrants = [
+    { label:'A', loc:'Front entrance, 40 ft south of main gate', flow:1200 },
+    { label:'B', loc:'West lot, near loading dock 3', flow:1000 },
+    { label:'C', loc:'East property line (street)', flow:800 },
+    { label:'D', loc:'North access road', flow:800 }
+  ];
+  p.factor = 1.5;
+  p.hazards = 'Stay clear of rack B-3 during fire; propylene glycol can create slippery surfaces when mixed with water.';
+  return p;
+}
+
+/* ---------- navigation (BACK-NAV-STANDARD) ----------
+   A real stack of the screens the user walked. Visible back controls and
+   the Android system Back both run PRBack(); each stack entry remembers
+   its scroll position and gets it back on return. */
+let navStack = [{ view:'home', scroll:0 }];
+let curPlanId = null, editingId = null;
+function curView(){ return navStack[navStack.length-1].view; }
+function setSub(){ try{ if(window.AndroidBridge) AndroidBridge.setSubScreen(navStack.length > 1); }catch(e){} }
+function show(){
+  const v = curView();
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id === 'v-' + v));
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('sel', b.dataset.tab === v));
+  const entry = navStack[navStack.length-1];
+  requestAnimationFrame(()=>window.scrollTo(0, entry.scroll || 0));
+  setSub();
+  if(v==='home') renderHome();
+  if(v==='plans') renderPlans();
+  if(v==='planview') renderPlanView();
+  if(v==='more') renderMore();
+}
+function stashScroll(){ navStack[navStack.length-1].scroll = window.scrollY || 0; }
+function go(view){ stashScroll(); navStack.push({ view, scroll:0 }); show(); }
+function tabTo(view){ navStack = [{ view, scroll:0 }]; show(); }
+function back(){
+  if(navStack.length <= 1) return false;
+  navStack.pop(); show(); return true;
+}
+window.PRBack = function(){ return back(); };
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click', ()=>back()));
+document.querySelectorAll('#tabbar button').forEach(b=>b.addEventListener('click', ()=>tabTo(b.dataset.tab)));
+window.__setInsets = function(top, bottom){
+  document.documentElement.style.setProperty('--sat', top + 'px');
+  document.documentElement.style.setProperty('--sab', bottom + 'px');
+};
+</script>
+
+<script>
+/* ================= rendering: home & plans ================= */
+function renderHome(){
+  $('hs-plans').textContent = S.plans.length;
+  $('hs-hydrants').textContent = S.plans.reduce((a,p)=>a + p.hydrants.length, 0);
+  $('hs-hazmat').textContent = S.plans.reduce((a,p)=>a + p.hazmat.length, 0);
+}
+$('cta-plans').addEventListener('click', ()=>tabTo('plans'));
+$('cta-guide').addEventListener('click', ()=>go('guide'));
+$('cta-pro').addEventListener('click', ()=>go('pro'));
+
+function canAddPlan(){ return isPro || S.plans.length < FREE_PLAN_LIMIT; }
+function renderPlans(){
+  const q = ($('plan-search').value || '').trim().toLowerCase();
+  const list = $('plan-list'); list.innerHTML = '';
+  const plans = S.plans.slice().sort((a,b)=>b.updated - a.updated)
+    .filter(p=> !q || (p.name + ' ' + p.address).toLowerCase().indexOf(q) >= 0);
+  $('plans-empty').classList.toggle('hidden', S.plans.length > 0);
+  $('plans-count').textContent = isPro
+    ? S.plans.length + (S.plans.length === 1 ? ' plan' : ' plans') + ' · Pro — unlimited'
+    : S.plans.length + ' of ' + FREE_PLAN_LIMIT + ' free plans used';
+  plans.forEach(p=>{
+    const f = fireFlow(p);
+    const b = document.createElement('button');
+    b.className = 'row'; b.setAttribute('data-plan', p.id);
+    b.innerHTML = '<div class="grow"><b>' + esc(p.name) + '</b>' +
+      '<div class="meta">' + esc(p.address || 'No address recorded') + '</div>' +
+      '<div class="meta">' + (f ? 'Required fire flow <b style="color:var(--primary)">' + fmtN(f.rff) + ' GPM</b> · ' : '') +
+      p.hydrants.length + ' hydrants · ' + p.hazmat.length + ' hazmat · updated ' +
+      new Date(p.updated).toLocaleDateString(undefined,{ month:'short', day:'numeric', year:'numeric' }) + '</div></div>' +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
+    b.addEventListener('click', ()=>{ curPlanId = p.id; go('planview'); });
+    list.appendChild(b);
+  });
+  if(q && !plans.length) list.innerHTML = '<p class="small center mt">No plans match that search.</p>';
+}
+$('plan-search').addEventListener('input', renderPlans);
+$('btn-new-plan').addEventListener('click', ()=>{
+  if(!canAddPlan()){ go('pro'); toast('Free covers ' + FREE_PLAN_LIMIT + ' plans — Pro is unlimited'); return; }
+  openEditor(null);
+});
+function loadExample(){
+  if(!canAddPlan()){ go('pro'); toast('Free covers ' + FREE_PLAN_LIMIT + ' plans — Pro is unlimited'); return; }
+  const p = examplePlan(); S.plans.push(p); save(); renderPlans();
+  curPlanId = p.id; go('planview'); toast('Worked example loaded');
+}
+$('btn-example2').addEventListener('click', loadExample);
+
+/* ================= rendering: plan view ================= */
+function kv(k, v){ return v ? '<div class="kv"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>' : ''; }
+function renderPlanView(){
+  const p = planById(curPlanId);
+  const wrap = $('pv-body');
+  if(!p){ wrap.innerHTML = '<p class="small">That plan no longer exists.</p>'; return; }
+  const f = fireFlow(p);
+  const nh = nearestHydrant(p);
+  let h = '<div class="planhead"><h2>' + esc(p.name) + '</h2>' +
+    '<div class="addr">Pre-Incident Plan' + (p.address ? ' • ' + esc(p.address) : '') + '</div>' +
+    '<div class="addr">Updated ' + new Date(p.updated).toLocaleDateString(undefined,{ month:'short', day:'numeric', year:'numeric' }) + '</div></div>';
+  /* Quick Initial Reference */
+  h += '<div class="quick"><h3>Quick Initial Reference</h3>';
+  h += kv('Construction', p.construction + (p.sprinkler ? ' · Sprinkler: ' + p.sprinkler : ''));
+  h += kv('Knox Box', p.knox);
+  h += kv('Key holder', p.keyHolder + (p.keyPhone ? ' — ' + p.keyPhone : ''));
+  if(f) h += kv('Required fire flow', fmtN(f.rff) + ' GPM · 25% involved ' + fmtN(f.inv25) + ' GPM');
+  if(nh) h += kv('Strongest hydrant', nh.label + ' — ' + esc(nh.loc) + ' · ' + fmtN(nh.flow) + ' GPM');
+  h += kv('Staging', p.staging);
+  h += kv('Top hazard', p.hazmat.length ? p.hazmat[0].chem + (p.hazmat[0].loc ? ' — ' + p.hazmat[0].loc : '') : p.hazards);
+  h += '</div>';
+  /* Business */
+  h += '<div class="sec">Business information</div><div class="card">';
+  h += kv('Business name', p.name) + kv('Address', p.address) +
+    kv('Phone', [p.phone1, p.phone2].filter(Boolean).join(' · ')) +
+    kv('Occupancy type', p.occType) + kv('Hazard group', p.occGroup) +
+    kv('Key holder', p.keyHolder + (p.keyPhone ? ' — ' + p.keyPhone : ''));
+  h += '</div>';
+  /* Construction */
+  h += '<div class="sec">Building construction</div><div class="card">';
+  h += kv('Construction', p.construction) + kv('Roof', p.roof) +
+    kv('Size', (p.lenFt && p.widFt) ? fmtN(p.lenFt) + ' ft x ' + fmtN(p.widFt) + ' ft' + (p.floors ? ' · ' + p.floors + (p.floors === 1 ? ' floor' : ' floors') : '') : '') +
+    kv('Floor area', f ? fmtN(f.area) + ' sq ft' : '') +
+    kv('Sprinkler', p.sprinkler) + kv('Main fire load', p.fireLoad) + kv('Roof access', p.roofAccess);
+  h += '</div>';
+  /* Access */
+  h += '<div class="sec">Structure access</div><div class="card">';
+  h += kv('Access points', p.access) + kv('Knox Box', p.knox) + kv('Staging area', p.staging);
+  h += '</div>';
+  /* Shutoffs */
+  h += '<div class="sec">Utilities &amp; shutoffs</div><div class="card">';
+  h += kv('Electrical', p.shutElec) + kv('Gas', p.shutGas) + kv('Water', p.shutWater);
+  h += '</div>';
+  /* Fire flow */
+  h += '<div class="sec">Fire flow calculations</div><div class="card">';
+  if(f){
+    h += '<p>NFA formula: <b>C = 18 × F × A = 18 × ' + f.factor + ' × ' + fmtN(f.area) + ' ÷ 100</b></p>';
+    h += '<p style="margin-top:10px">Required fire flow</p><div class="flowbig" id="pv-rff">' + fmtN(f.rff) + ' GPM</div>';
+    h += '<table class="dt" style="margin-top:10px"><tr><th>Involvement</th><th>Fire flow</th></tr>' +
+      '<tr><td>25% involved</td><td>' + fmtN(f.inv25) + ' GPM</td></tr>' +
+      '<tr><td>50% involved</td><td>' + fmtN(f.inv50) + ' GPM</td></tr>' +
+      '<tr><td>75% involved</td><td>' + fmtN(f.inv75) + ' GPM</td></tr>' +
+      '<tr><td>100% involved</td><td>' + fmtN(f.inv100) + ' GPM</td></tr></table>';
+    h += '<p class="small" style="margin-top:8px">Hydrants on this plan can supply ' + fmtN(hydrantTotal(p)) + ' GPM in total.</p>';
+  } else {
+    h += '<p>Add the building length, width and floors in the editor and the NFA fire flow — plus the 25 / 50 / 75 / 100% involvement table — is worked out here automatically.</p>';
+  }
+  h += '</div>';
+  /* Hazmat */
+  h += '<div class="sec">Hazardous materials</div><div class="card">';
+  if(p.hazmat.length){
+    h += '<div class="tblwrap"><table class="dt"><tr><th>Chemical</th><th>Qty</th><th>Location</th><th>Guide</th><th>H2O reactivity</th><th>DOT #</th></tr>' +
+      p.hazmat.map(r=>'<tr><td>' + esc(r.chem) + '</td><td>' + esc(r.qty) + '</td><td>' + esc(r.loc) + '</td><td>' + esc(r.guide) + '</td><td>' + esc(r.h2o) + '</td><td>' + esc(r.dot) + '</td></tr>').join('') + '</table></div>';
+  } else h += '<p>No hazardous materials recorded.</p>';
+  h += '</div>';
+  /* Hydrants */
+  h += '<div class="sec">Nearby hydrants</div><div class="card">';
+  if(p.hydrants.length){
+    h += '<table class="dt"><tr><th>Hydrant</th><th>Location</th><th>Flow rate</th></tr>' +
+      p.hydrants.map(r=>'<tr><td>' + esc(r.label) + '</td><td>' + esc(r.loc) + '</td><td>' + (r.flow ? fmtN(r.flow) + ' GPM' : '—') + '</td></tr>').join('') + '</table>';
+  } else h += '<p>No hydrants recorded.</p>';
+  h += '</div>';
+  /* Additional */
+  h += '<div class="sec">Additional information</div><div class="card">';
+  h += kv('Staging area', p.staging) + kv('Hazards to avoid', p.hazards) +
+    kv('AED location', p.aed) + kv('Helicopter pad', p.heli) + kv('Notes', p.notes);
+  if(!p.staging && !p.hazards && !p.aed && !p.heli && !p.notes) h += '<p>Nothing recorded yet.</p>';
+  h += '</div>';
+  wrap.innerHTML = h;
+}
+$('pv-edit').addEventListener('click', ()=>{ if(curPlanId) openEditor(curPlanId); });
+$('pv-delete').addEventListener('click', ()=>{
+  const p = planById(curPlanId); if(!p) return;
+  if(!confirm('Delete the plan for ' + p.name + '? This cannot be undone.')) return;
+  S.plans = S.plans.filter(x=>x.id !== p.id); save(); curPlanId = null;
+  back(); toast('Plan deleted');
+});
+$('pv-dup').addEventListener('click', ()=>{
+  const p = planById(curPlanId); if(!p) return;
+  if(!isPro){ go('pro'); toast('Duplicating plans is part of Pro'); return; }
+  const c = JSON.parse(JSON.stringify(p));
+  c.id = uid(); c.created = Date.now(); c.updated = Date.now(); c.name = p.name + ' (copy)';
+  S.plans.push(c); save(); curPlanId = c.id; renderPlanView(); window.scrollTo(0,0);
+  toast('Plan duplicated — edit it into the next occupancy');
+});
+$('pv-pdf').addEventListener('click', ()=>{
+  const p = planById(curPlanId); if(!p) return;
+  if(!isPro){ go('pro'); toast('PDF export is part of Pro'); return; }
+  exportPdf(p);
+});
+
+/* ================= editor ================= */
+const FIELDS = { name:'f-name', address:'f-address', phone1:'f-phone1', phone2:'f-phone2',
+  occType:'f-occtype', occGroup:'f-occgroup', keyHolder:'f-keyholder', keyPhone:'f-keyphone',
+  construction:'f-construction', roof:'f-roof', sprinkler:'f-sprinkler', fireLoad:'f-fireload',
+  roofAccess:'f-roofaccess', access:'f-access', knox:'f-knox', staging:'f-staging',
+  shutElec:'f-shut-elec', shutGas:'f-shut-gas', shutWater:'f-shut-water',
+  hazards:'f-hazards', aed:'f-aed', heli:'f-heli', notes:'f-notes' };
+let edHaz = [], edHyd = [];
+function openEditor(id){
+  editingId = id;
+  const p = id ? planById(id) : blankPlan();
+  if(!p) return;
+  $('ed-title').textContent = id ? 'Edit plan' : 'New plan';
+  Object.keys(FIELDS).forEach(k=>{ $(FIELDS[k]).value = p[k] || ''; });
+  $('f-len').value = p.lenFt || ''; $('f-wid').value = p.widFt || ''; $('f-floors').value = p.floors || '';
+  $('f-factor').value = p.factor || 1.5;
+  edHaz = p.hazmat.map(r=>Object.assign({}, r));
+  edHyd = p.hydrants.map(r=>Object.assign({}, r));
+  renderHazRows(); renderHydRows(); syncEdFlow();
+  $('ed-err').textContent = '';
+  $('ed-delete').classList.toggle('hidden', !id);
+  go('editor');
+}
+function readEditor(){
+  const p = editingId ? planById(editingId) : blankPlan();
+  if(!p) return null;
+  Object.keys(FIELDS).forEach(k=>{ p[k] = $(FIELDS[k]).value.trim(); });
+  p.lenFt = num($('f-len').value, 100000); p.widFt = num($('f-wid').value, 100000);
+  p.floors = Math.floor(num($('f-floors').value, 200));
+  p.factor = num($('f-factor').value, 5) || 1.5;
+  p.hazmat = edHaz.map(cleanHaz).filter(Boolean);
+  p.hydrants = edHyd.map(cleanHyd).filter(Boolean);
+  return p;
+}
+function syncEdFlow(){
+  const tmp = blankPlan();
+  tmp.lenFt = num($('f-len').value, 100000); tmp.widFt = num($('f-wid').value, 100000);
+  tmp.floors = Math.floor(num($('f-floors').value, 200));
+  tmp.factor = num($('f-factor').value, 5) || 1.5;
+  const a = areaOf(tmp);
+  $('ed-area').textContent = a ? 'Floor area: ' + fmtN(a) + ' sq ft (' + fmtN(tmp.lenFt) + ' × ' + fmtN(tmp.widFt) + (tmp.floors > 1 ? ' × ' + tmp.floors + ' floors' : '') + ')' : 'Floor area: —';
+  const f = fireFlow(tmp);
+  $('ed-flow').innerHTML = f
+    ? 'Required fire flow: <span class="flowbig">' + fmtN(f.rff) + ' GPM</span><br>25% ' + fmtN(f.inv25) + ' · 50% ' + fmtN(f.inv50) + ' · 75% ' + fmtN(f.inv75) + ' · 100% ' + fmtN(f.inv100) + ' GPM'
+    : 'Enter length, width and floors to see the fire flow.';
+}
+['f-len','f-wid','f-floors','f-factor'].forEach(id=>$(id).addEventListener('input', syncEdFlow));
+function hazRowEl(r, i){
+  const d = document.createElement('div'); d.className = 'dynrow'; d.setAttribute('data-hazrow', i);
+  d.innerHTML =
+    '<div class="field"><label>Chemical name</label><input type="text" data-hk="chem" maxlength="120" value="' + esc(r.chem) + '" placeholder="e.g. Propylene glycol"></div>' +
+    '<div class="frow"><div class="field"><label>Quantity</label><input type="text" data-hk="qty" maxlength="60" value="' + esc(r.qty) + '"></div>' +
+    '<div class="field"><label>Location</label><input type="text" data-hk="loc" maxlength="120" value="' + esc(r.loc) + '"></div></div>' +
+    '<div class="frow"><div class="field"><label>Guide #</label><input type="text" data-hk="guide" maxlength="30" value="' + esc(r.guide) + '"></div>' +
+    '<div class="field"><label>DOT / UN #</label><input type="text" data-hk="dot" maxlength="30" value="' + esc(r.dot) + '"></div></div>' +
+    '<div class="field"><label>H2O reactivity</label><input type="text" data-hk="h2o" maxlength="120" value="' + esc(r.h2o) + '"></div>' +
+    '<button class="btn danger sm" data-hazdel="' + i + '">Remove row</button>';
+  d.querySelectorAll('[data-hk]').forEach(inp=>inp.addEventListener('input', ()=>{ edHaz[i][inp.dataset.hk] = inp.value; }));
+  d.querySelector('[data-hazdel]').addEventListener('click', ()=>{ edHaz.splice(i,1); renderHazRows(); });
+  return d;
+}
+function renderHazRows(){
+  const w = $('hazmat-rows'); w.innerHTML = '';
+  if(!edHaz.length) w.innerHTML = '<p class="small">No hazmat rows yet.</p>';
+  edHaz.forEach((r,i)=>w.appendChild(hazRowEl(r,i)));
+}
+$('btn-add-hazmat').addEventListener('click', ()=>{ edHaz.push({ chem:'', qty:'', loc:'', guide:'', h2o:'', dot:'' }); renderHazRows(); });
+function hydRowEl(r, i){
+  const d = document.createElement('div'); d.className = 'dynrow'; d.setAttribute('data-hydrow', i);
+  d.innerHTML =
+    '<div class="frow"><div class="field"><label>Label</label><input type="text" data-yk="label" maxlength="20" value="' + esc(r.label) + '" placeholder="A"></div>' +
+    '<div class="field"><label>Flow (GPM)</label><input type="number" data-yk="flow" min="0" max="100000" inputmode="numeric" value="' + (r.flow || '') + '"></div></div>' +
+    '<div class="field"><label>Location</label><input type="text" data-yk="loc" maxlength="160" value="' + esc(r.loc) + '" placeholder="e.g. Front entrance, 40 ft south of main gate"></div>' +
+    '<button class="btn danger sm" data-hyddel="' + i + '">Remove hydrant</button>';
+  d.querySelectorAll('[data-yk]').forEach(inp=>inp.addEventListener('input', ()=>{
+    edHyd[i][inp.dataset.yk] = inp.dataset.yk === 'flow' ? num(inp.value, 100000) : inp.value; }));
+  d.querySelector('[data-hyddel]').addEventListener('click', ()=>{ edHyd.splice(i,1); renderHydRows(); });
+  return d;
+}
+function renderHydRows(){
+  const w = $('hydrant-rows'); w.innerHTML = '';
+  if(!edHyd.length) w.innerHTML = '<p class="small">No hydrants yet.</p>';
+  edHyd.forEach((r,i)=>w.appendChild(hydRowEl(r,i)));
+}
+$('btn-add-hydrant').addEventListener('click', ()=>{ edHyd.push({ label:'', loc:'', flow:0 }); renderHydRows(); });
+$('ed-save').addEventListener('click', ()=>{
+  const p = readEditor(); if(!p) return;
+  if(!p.name.trim()){ $('ed-err').textContent = 'Give the plan a business / occupancy name.'; window.scrollTo(0,0); return; }
+  const clean = cleanPlan(p); if(!clean){ $('ed-err').textContent = 'That plan did not pass its checks — nothing was saved.'; return; }
+  if(editingId){
+    const i = S.plans.findIndex(x=>x.id===editingId);
+    clean.id = editingId; clean.created = p.created; clean.updated = Date.now();
+    if(i >= 0) S.plans[i] = clean;
+    curPlanId = editingId;
+  } else {
+    clean.created = Date.now(); clean.updated = Date.now();
+    S.plans.push(clean); curPlanId = clean.id;
+  }
+  save();
+  /* land on the plan view of what was just saved */
+  navStack[navStack.length-1] = { view:'planview', scroll:0 };
+  show(); toast('Plan saved');
+});
+$('ed-delete').addEventListener('click', ()=>{
+  const p = editingId ? planById(editingId) : null; if(!p) return;
+  if(!confirm('Delete the plan for ' + p.name + '? This cannot be undone.')) return;
+  S.plans = S.plans.filter(x=>x.id !== p.id); save();
+  if(curPlanId === p.id) curPlanId = null;
+  navStack = [{ view:'plans', scroll:0 }]; show(); toast('Plan deleted');
+});
+</script>
+
+<script>
+/* ================= PDF export (Pro) =================
+   A small hand-rolled PDF writer: the plan laid out as the standard
+   preplan document — department header, business information, building
+   construction, structure access, utilities, fire-flow calculations
+   with the involvement table, hazardous materials, nearby hydrants,
+   additional information. Letter pages, WinAnsi-safe text. */
+function pdfEsc(s){ return String(s == null ? '' : s).replace(/[^\x20-\x7E]/g, ' ').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+function wrapText(s, max){
+  const words = String(s == null ? '' : s).split(/\s+/).filter(Boolean);
+  const out = []; let cur = '';
+  words.forEach(w=>{
+    if(w.length > max){ if(cur) out.push(cur); while(w.length > max){ out.push(w.slice(0, max)); w = w.slice(max); } cur = w; return; }
+    if((cur + ' ' + w).trim().length > max){ out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+  });
+  if(cur) out.push(cur);
+  return out.length ? out : [''];
+}
+function fileBase(name){ return String(name || 'Plan').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'Plan'; }
+function makePdf(p){
+  const f = fireFlow(p);
+  const L = [];
+  const add = (t, s, b, g)=>L.push({ t: pdfEsc(t), s: s || 10, b: !!b, g: g == null ? 3 : g });
+  const rule = ()=>L.push({ rule: true });
+  const wrapAdd = (text, s, b)=>{ wrapText(text, 84).forEach((ln, i)=>add(ln, s, b && i === 0, i === 0 ? 1 : 3)); };
+  const kvPdf = (label, value)=>{ if(value) wrapAdd(label + ': ' + value, 10, false); };
+  const secPdf = (title)=>{ L.push({ t:'', s:6, b:false, g:2 }); rule(); add(title.toUpperCase(), 11, true, 5); };
+  const dateStr = new Date(p.updated).toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+  if(S.settings.dept) add(S.settings.dept, 13, true, 2);
+  add('PRE-INCIDENT PLAN', 19, true, 2);
+  add(p.name, 14, true, 2);
+  if(p.address) add(p.address, 11, false, 2);
+  add('Updated ' + dateStr, 9, false, 4);
+  rule();
+  secPdf('Quick Initial Reference');
+  kvPdf('Construction', p.construction + (p.sprinkler ? ' - Sprinkler: ' + p.sprinkler : ''));
+  kvPdf('Knox Box', p.knox);
+  kvPdf('Key holder', p.keyHolder + (p.keyPhone ? ' - ' + p.keyPhone : ''));
+  if(f) kvPdf('Required fire flow', fmtN(f.rff) + ' GPM (25% involved ' + fmtN(f.inv25) + ' GPM)');
+  const nh = nearestHydrant(p);
+  if(nh) kvPdf('Strongest hydrant', nh.label + ' - ' + nh.loc + ' - ' + fmtN(nh.flow) + ' GPM');
+  kvPdf('Staging', p.staging);
+  kvPdf('Top hazard', p.hazmat.length ? p.hazmat[0].chem + (p.hazmat[0].loc ? ' - ' + p.hazmat[0].loc : '') : p.hazards);
+  secPdf('Business Information');
+  kvPdf('Business name', p.name); kvPdf('Address', p.address);
+  kvPdf('Phone', [p.phone1, p.phone2].filter(Boolean).join(' / '));
+  kvPdf('Occupancy type', p.occType); kvPdf('Hazard group', p.occGroup);
+  kvPdf('Key holder', p.keyHolder + (p.keyPhone ? ' - ' + p.keyPhone : ''));
+  secPdf('Building Construction');
+  kvPdf('Construction', p.construction); kvPdf('Roof', p.roof);
+  kvPdf('Size', (p.lenFt && p.widFt) ? fmtN(p.lenFt) + ' ft x ' + fmtN(p.widFt) + ' ft' + (p.floors ? ', ' + p.floors + (p.floors === 1 ? ' floor' : ' floors') : '') : '');
+  kvPdf('Floor area', f ? fmtN(f.area) + ' sq ft' : '');
+  kvPdf('Sprinkler', p.sprinkler); kvPdf('Main fire load', p.fireLoad); kvPdf('Roof access', p.roofAccess);
+  secPdf('Structure Access');
+  kvPdf('Access points', p.access); kvPdf('Knox Box location', p.knox); kvPdf('Staging area', p.staging);
+  secPdf('Utilities and Shutoffs');
+  kvPdf('Electrical', p.shutElec); kvPdf('Gas', p.shutGas); kvPdf('Water', p.shutWater);
+  secPdf('Fire Flow Calculations');
+  if(f){
+    add('NFA formula: C = 18 x F x A / 100 = 18 x ' + f.factor + ' x ' + fmtN(f.area) + ' / 100', 10, false, 3);
+    add('Required fire flow: ' + fmtN(f.rff) + ' GPM', 13, true, 5);
+    add('Involvement table (floor area / 3 = ' + fmtN(f.base) + ' GPM at 100%):', 10, true, 3);
+    add('25% involved: ' + fmtN(f.inv25) + ' GPM', 10, false, 2);
+    add('50% involved: ' + fmtN(f.inv50) + ' GPM', 10, false, 2);
+    add('75% involved: ' + fmtN(f.inv75) + ' GPM', 10, false, 2);
+    add('100% involved: ' + fmtN(f.inv100) + ' GPM', 10, false, 3);
+    add('Total hydrant supply on this plan: ' + fmtN(hydrantTotal(p)) + ' GPM', 10, false, 3);
+  } else add('Add the building length, width and floors to compute the NFA fire flow.', 10, false, 3);
+  secPdf('Hazardous Materials');
+  if(p.hazmat.length) p.hazmat.forEach(r=>{
+    add(r.chem || '(unnamed material)', 10, true, 1);
+    wrapAdd('    Quantity: ' + (r.qty || '-') + ' | Location: ' + (r.loc || '-') + ' | Guide #: ' + (r.guide || '-') + ' | H2O reactivity: ' + (r.h2o || '-') + ' | DOT #: ' + (r.dot || '-'), 9, false);
+  }); else add('No hazardous materials recorded.', 10, false, 3);
+  secPdf('Nearby Hydrants');
+  if(p.hydrants.length) p.hydrants.forEach(r=>{
+    wrapAdd((r.label || '-') + ' - ' + (r.loc || '-') + (r.flow ? ' - ' + fmtN(r.flow) + ' GPM' : ''), 10, false);
+  }); else add('No hydrants recorded.', 10, false, 3);
+  secPdf('Additional Information');
+  kvPdf('Staging area', p.staging); kvPdf('Hazards to avoid', p.hazards);
+  kvPdf('AED location', p.aed); kvPdf('Helicopter pad', p.heli); kvPdf('Notes', p.notes);
+  L.push({ t:'', s:6, b:false, g:2 }); rule();
+  add('Planning document - verify every entry in person before relying on it. Generated by Pre-Incident Planner (Mergify Studios).', 8, false, 0);
+  /* paginate */
+  const pages = [[]]; let y = 748;
+  L.forEach(it=>{
+    if(it.rule){ if(y < 92){ pages.push([]); y = 748; } pages[pages.length-1].push({ rule:true, y: y - 4 }); y -= 10; return; }
+    const h = it.s * 1.3 + (it.g || 0);
+    if(y - h < 56){ pages.push([]); y = 748; }
+    y -= it.s * 1.3;
+    pages[pages.length-1].push({ t: it.t, s: it.s, b: it.b, y: Math.round(y) });
+    y -= (it.g || 0);
+  });
+  /* assemble */
+  const footerBase = 'Pre-Incident Plan - ' + pdfEsc(p.name);
+  const objs = [];
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[2] = '<< /Type /Pages /Kids [' + pages.map((_, i)=> (5 + i * 2) + ' 0 R').join(' ') + '] /Count ' + pages.length + ' >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  pages.forEach((lines, i)=>{
+    const pageNum = 5 + i * 2, contNum = 6 + i * 2;
+    objs[pageNum] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contNum + ' 0 R >>';
+    let cs = '';
+    lines.forEach(ln=>{
+      if(ln.rule){ cs += '0.6 G 0.8 w 54 ' + ln.y + ' m 558 ' + ln.y + ' l S 0 G\n'; return; }
+      cs += 'BT /' + (ln.b ? 'F2' : 'F1') + ' ' + ln.s + ' Tf 1 0 0 1 54 ' + ln.y + ' Tm (' + ln.t + ') Tj ET\n';
+    });
+    cs += '0.45 g BT /F1 8 Tf 1 0 0 1 54 34 Tm (' + footerBase + ' - Page ' + (i + 1) + ' of ' + pages.length + ') Tj ET 0 g\n';
+    objs[contNum] = '<< /Length ' + cs.length + ' >>\nstream\n' + cs + 'endstream';
+  });
+  let out = '%PDF-1.4\n';
+  const offsets = [0];
+  for(let n = 1; n < objs.length; n++){ offsets[n] = out.length; out += n + ' 0 obj\n' + objs[n] + '\nendobj\n'; }
+  const xrefPos = out.length;
+  out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+  for(let n = 1; n < objs.length; n++) out += ('0000000000' + offsets[n]).slice(-10) + ' 00000 n \n';
+  out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+  return new Blob([out], { type: 'application/pdf' });
+}
+function exportPdf(p){
+  const blob = makePdf(p);
+  const fname = fileBase(p.name) + '_Pre-Incident_Plan.pdf';
+  try{
+    if(window.AndroidBridge && AndroidBridge.saveBlob){
+      const reader = new FileReader();
+      reader.onload = ()=>{ try{ AndroidBridge.saveBlob(String(reader.result).split(',')[1], 'application/pdf', fname); toast('PDF saved to Downloads'); }catch(e){ toast('Could not save the PDF'); } };
+      reader.onerror = ()=>toast('Could not save the PDF');
+      reader.readAsDataURL(blob);
+      return;
+    }
+  }catch(e){}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('PDF exported');
+}
+
+/* ================= entitlements, billing ================= */
+function applyEntitlement(){
+  const bought = (function(){ try{ return localStorage.getItem(LSPRO) === '1'; }catch(e){ return false; } })();
+  isPro = bought;
+}
+function setBuyStatus(msg){
+  ['buy-status','buy-status2'].forEach(id=>{ const el = $(id); if(el) el.textContent = msg; });
+}
+function renderMore(){
+  const card = $('pro-state-card');
+  if(isPro){
+    $('pro-state-title').textContent = 'Pre-Incident Planner Pro is ON';
+    $('pro-state-sub').textContent = 'Unlimited plans, PDF export and duplication are on. Thank you for supporting the app.';
+    $('pro-buy-row').classList.add('hidden');
+  } else {
+    $('pro-state-title').textContent = 'Pre-Incident Planner is Free';
+    $('pro-state-sub').textContent = 'Pro adds unlimited plans, PDF export and plan duplication — $0.99 once, no subscription.';
+    $('pro-buy-row').classList.remove('hidden');
+  }
+  if(document.activeElement !== $('dept-name')) $('dept-name').value = S.settings.dept || '';
+  applyTheme();
+}
+function buyPro(){
+  setBuyStatus('Opening the App Store…');
+  if(window.BillingBridge){ try{ BillingBridge.buy(); return; }catch(e){} }
+  setBuyStatus('Purchases run in the installed app through the App Store — this preview cannot check out.');
+}
+function restorePro(){
+  setBuyStatus('Checking the App Store…');
+  if(window.BillingBridge){ try{ BillingBridge.restore(); return; }catch(e){} }
+  setBuyStatus('Restore runs in the installed app through the App Store.');
+}
+window.__onPurchase = function(ok){
+  if(ok){ try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
+    applyEntitlement(); setBuyStatus('Pro is on — thank you.'); renderMore(); toast('Pro unlocked');
+  } else setBuyStatus('Purchase did not complete — nothing was charged.');
+};
+window.__onRestore = function(found){
+  if(found){ try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
+    applyEntitlement(); setBuyStatus('Purchase restored — Pro is on.'); renderMore(); toast('Pro restored');
+  } else setBuyStatus('No earlier purchase found on this Apple account.');
+};
+window.__onBilling = function(s){
+  try{
+    const b = (typeof s === 'string') ? JSON.parse(s) : s;
+    if(!b) return;
+    if(b.owned){
+      const was = isPro;
+      try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
+      applyEntitlement(); renderMore();
+      if(!was) setBuyStatus('Pro is on — thank you.');
+      return;
+    }
+    if(b.status === 'ready') setBuyStatus('App Store is ready' + (b.price ? ' — Pro is ' + b.price + ', one time.' : '.'));
+    else if(b.status === 'unavailable') setBuyStatus('App Store billing is unavailable on this device right now.');
+  }catch(e){}
+};
+$('btn-buy').addEventListener('click', buyPro);
+$('btn-buy2').addEventListener('click', buyPro);
+$('btn-restore').addEventListener('click', restorePro);
+$('btn-restore2').addEventListener('click', restorePro);
+
+/* ================= More: dept, theme, data ================= */
+$('row-guide').addEventListener('click', ()=>go('guide'));
+$('dept-save').addEventListener('click', ()=>{
+  S.settings.dept = $('dept-name').value.trim().slice(0, 80); save();
+  $('dept-status').textContent = 'Saved — it will head your exported PDFs.';
+  $('dept-status').className = 'status-line ok';
+});
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.settings.theme);
+  const tg = $('tg-theme');
+  if(tg) tg.setAttribute('aria-checked', S.settings.theme === 'light' ? 'true' : 'false');
+}
+$('tg-theme').addEventListener('click', ()=>{
+  S.settings.theme = S.settings.theme === 'light' ? 'dark' : 'light';
+  save(); applyTheme();
+});
+function doBackup(){
+  const payload = JSON.stringify({ app:'preplan', v:1, exported:new Date().toISOString(),
+    pro: null, data: S }, null, 1);
+  try{
+    if(window.AndroidBridge && AndroidBridge.saveTextFile){ AndroidBridge.saveTextFile(payload, 'preplan-backup.json'); toast('Backup saved to Downloads'); return; }
+  }catch(e){}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([payload], { type:'application/json' }));
+  a.download = 'preplan-backup.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('Backup downloaded');
+}
+$('btn-backup').addEventListener('click', doBackup);
+$('restore-file').addEventListener('change', (ev)=>{
+  const file = ev.target.files[0]; ev.target.value = '';
+  if(!file) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const o = JSON.parse(rd.result);
+      if(!o || o.app !== 'preplan' || !o.data || !Array.isArray(o.data.plans)) throw new Error('shape');
+      S = norm(o.data); save();
+      applyEntitlement(); applyTheme(); renderMore();
+      $('restore-status').textContent = 'Backup restored — ' + S.plans.length + (S.plans.length === 1 ? ' plan is' : ' plans are') + ' back on this phone.';
+      toast('Backup restored');
+    }catch(e){
+      $('restore-status').textContent = 'That file is not a Pre-Incident Planner backup — nothing was changed.';
+    }
+  };
+  rd.readAsText(file);
+});
+$('btn-erase').addEventListener('click', ()=>{
+  if(!confirm('Erase ALL Pre-Incident Planner data on this phone — every plan and setting? This cannot be undone.')) return;
+  [LS, LSPRO].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  S = defState(); curPlanId = null; editingId = null;
+  navStack = [{ view:'home', scroll:0 }];
+  applyEntitlement(); applyTheme(); show(); toast('All data erased');
+});
+
+/* ================= boot ================= */
+applyEntitlement();
+applyTheme();
+show();
+</script>
+<script>
+/* Harness surface (BUILD-ONLY — inert in production): exposes internals
+   for the Playwright QC harness; not referenced by any UI. */
+window.BO = { get S(){ return S; }, get isPro(){ return isPro; },
+  fireFlow, areaOf, hydrantTotal, nearestHydrant, examplePlan, blankPlan, cleanPlan, makePdf,
+  FREE_PLAN_LIMIT,
+  go, back, tabTo, curView, openEditor, loadExample,
+  stackDepth: ()=>navStack.length, setPlans: (p)=>{ S.plans = p; save(); } };
+</script>
+</body>
+</html>
