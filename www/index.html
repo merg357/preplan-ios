@@ -192,14 +192,14 @@ ol.howto b{color:var(--on-surface)}
     <h3>What Pre-Incident Planner does, in plain words</h3>
     <p>A pre-incident plan (a preplan) is the homework a fire department does on a building <i>before</i> it ever catches fire: who owns it, how it's built, how you get in, what shuts the utilities off, what inside can hurt you, and how much water a fire there will take. Crews study the plan on the way, so the first decisions on scene are informed ones.</p>
     <p>You build each plan by walking the occupancy and filling in the sections — business information, construction, access and Knox Box, utility shutoffs, hazardous materials with their UN numbers, and hydrants with their flow rates. The app does the fire-flow arithmetic for you: enter the building's length, width, floors and construction factor and it works out the required fire flow with the NFA formula, plus the 25 / 50 / 75 / 100% involvement table.</p>
-    <p>Every plan opens with a Quick Initial Reference — the handful of facts the first-due officer wants in the first thirty seconds: construction, sprinkler, Knox Box, key holder, required fire flow, nearest hydrant, staging, and the top hazard. With Pro, any plan exports as a clean PDF in the standard preplan document layout, ready to print for the binder or attach to your records system.</p>
+    <p>Every plan opens with a Quick Initial Reference — the handful of facts the first-due officer wants in the first thirty seconds: construction, sprinkler, Knox Box, key holder, required fire flow, nearest hydrant, staging, and the top hazard. Any plan exports as a clean PDF in the standard preplan document layout, ready to print for the binder or attach to your records system.</p>
     <p><b>The crew facts, straight:</b> engine crews are led by a lieutenant; the captain serves as the safety officer. This app is a planning tool built to support your department's preplan program (NFPA 1620 is the standard behind it) — it does not replace your SOPs, and a plan is only as good as the walk-through behind it. Verify shutoffs, Knox Boxes and hydrants in person, and keep plans current.</p>
   </div>
   <div class="card">
-    <h3>Free vs Pro — the honest split</h3>
-    <p><b>Free, forever:</b> up to 3 complete plans with the full editor — every section, every hazmat and hydrant row — the full plan view with Quick Initial Reference, the automatic NFA fire-flow calculation and involvement table, the worked example plan, and JSON backup/restore of everything. Your safety data is never held hostage: backup and restore are free, always.</p>
-    <p><b>Pro — $0.99, once:</b> unlimited plans, PDF export of any plan in the standard document layout, and duplicate-a-plan as a template for the next occupancy. One payment, yours for good — no subscription, no trial, no account.</p>
-    <button class="btn mt" id="cta-pro">See Pro</button>
+    <h3>Everything is included</h3>
+    <p><b>The planner:</b> unlimited complete plans with the full editor — every section, every hazmat and hydrant row — the full plan view with Quick Initial Reference, the automatic NFA fire-flow calculation and involvement table, the worked example plan, and JSON backup/restore of everything. Your safety data is never held hostage.</p>
+    <p><b>Also included:</b> PDF export of any plan in the standard document layout, and duplicate-a-plan as a template for the next occupancy. No subscription, no in-app purchases, no account.</p>
+    <button class="btn mt" id="cta-pro">What&rsquo;s included</button>
   </div>
   <div class="card">
     <h3>How to use Pre-Incident Planner</h3>
@@ -352,13 +352,9 @@ ol.howto b{color:var(--on-surface)}
 <section class="view" id="v-more">
   <h2 style="font-size:var(--fs-title)">More</h2>
   <div class="card" id="pro-state-card">
-    <h3 id="pro-state-title">Pre-Incident Planner is Free</h3>
-    <p id="pro-state-sub">Pro adds unlimited plans, PDF export and plan duplication — $0.99 once, no subscription.</p>
-    <div id="pro-buy-row">
-      <button class="btn primary mt" id="btn-buy">Unlock Pro — $0.99</button>
-      <button class="btn mt" id="btn-restore">Restore purchase</button>
-      <p class="status-line" id="buy-status"></p>
-    </div>
+    <h3 id="pro-state-title">Everything is included</h3>
+    <p id="pro-state-sub">Unlimited plans, PDF export and duplication are all included in this paid edition.</p>
+    <div id="pro-buy-row" class="hidden"></div>
   </div>
   <div class="sec">Department</div>
   <div class="card">
@@ -370,7 +366,7 @@ ol.howto b{color:var(--on-surface)}
   <button class="row" id="row-guide"><div class="grow"><b>Guide</b><div class="meta">Every section of a preplan, and the fire-flow math, in plain words</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="sec">Your data</div>
   <div class="card">
-    <p>Every plan lives only on this phone. Back up to one JSON file you own — backup and restore are free, always.</p>
+    <p>Every plan lives only on this phone. Back up to one JSON file you own — backup and restore are always available.</p>
     <button class="btn block mt" id="btn-backup">Back up everything (JSON)</button>
     <label class="btn block mt" for="restore-file" style="cursor:pointer">Restore a backup</label>
     <input type="file" id="restore-file" accept=".json,application/json" class="hidden">
@@ -387,7 +383,7 @@ ol.howto b{color:var(--on-surface)}
     <p>A preplan supports the crew; it never replaces the walk-through, your department's SOPs, or the officer's judgment on scene. Engine crews are led by a lieutenant; the captain serves as safety officer.</p>
   </div>
   <button class="btn danger block mt" id="btn-erase">Erase all my data</button>
-  <p class="small center mt">Erasing removes every plan and setting from this phone. A Pro purchase can be restored afterwards from the App Store.</p>
+  <p class="small center mt">Erasing removes every plan and setting from this phone.</p>
 </section>
 
 <!-- ============ GUIDE ============ -->
@@ -403,26 +399,22 @@ ol.howto b{color:var(--on-surface)}
   <div class="guide-sec"><h4>Hazardous materials</h4><p>One row per material: name, quantity, location, the Emergency Response Guidebook guide number, water reactivity, and the UN/DOT number. The worked example carries propylene glycol (UN1866, Guide 128), aerosol cans (UN1950, Guide 126) and lithium-ion batteries (UN3480, Guide 147) — the three rows a warehouse walk-through actually finds.</p></div>
   <div class="guide-sec"><h4>Hydrants</h4><p>Each hydrant gets a label, a location a driver can find at night, and its flow in GPM. Compare the total against the required fire flow: if the street can't supply the math, the plan should say so before the fire does.</p></div>
   <div class="guide-sec"><h4>The fire-flow math (NFA)</h4><p>Required fire flow uses the NFA formula from the captured plan document: <b>C = 18 × F × A ÷ 100</b>, where A is the floor area in square feet (length × width × floors) and F is the construction factor. The worked example: a 200 ft × 150 ft single-floor warehouse is 30,000 sq ft; with F = 1.5, C = 18 × 1.5 × 30,000 ÷ 100 = <b>8,100 GPM</b>. The involvement table is the floor area ÷ 3 — 10,000 GPM for that building — split by involvement: 25% = 2,500, 50% = 5,000, 75% = 7,500, 100% = 10,000 GPM. The 25% figure is the guide for the minimum water supply for the area involved. The app computes both the moment you enter the dimensions and factor.</p></div>
-  <div class="guide-sec"><h4>Plans, free and Pro</h4><p>Free covers 3 complete plans with every section, the full plan view, the fire-flow math, the worked example, and backup/restore. Pro ($0.99, once) removes the plan limit and adds PDF export — the plan laid out as the standard preplan document, with your department's name at the top — and duplicate-a-plan, for using a finished plan as the template for the next occupancy.</p></div>
-  <div class="guide-sec"><h4>Pro</h4><p>Pro is a single $0.99 purchase — no subscription, ever. Buy it once on the Pro screen or in More and it turns Pro on permanently on this device. Restoring purchases brings a purchase back on a new phone; a backup file never carries a purchase.</p></div>
+  <div class="guide-sec"><h4>Plans</h4><p>Everything is included: unlimited complete plans with every section, the full plan view, the fire-flow math, the worked example, and backup/restore — plus PDF export, the plan laid out as the standard preplan document with your department's name at the top, and duplicate-a-plan, for using a finished plan as the template for the next occupancy. There is no plan limit and no in-app purchase.</p></div>
   <div class="guide-sec"><h4>Your data</h4><p>Plans live only on this phone — the app holds no internet permission. Backup writes every plan and your settings as one JSON file; restore reads a backup back in, checks it completely before replacing anything, and a broken file changes nothing. Erase, in More, removes everything.</p></div>
 </section>
 
 <!-- ============ PRO ============ -->
 <section class="view" id="v-pro">
   <div class="backbar"><button class="backbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button></div>
-  <h2 style="font-size:var(--fs-title)">Pre-Incident Planner Pro</h2>
+  <h2 style="font-size:var(--fs-title)">What&rsquo;s included</h2>
   <div class="card">
-    <h3>What Pro adds</h3>
+    <h3>Included in this edition</h3>
     <p>• <b>Unlimited plans</b> — a whole first-due district, not three buildings.<br>• <b>PDF export</b> — any plan laid out as the standard preplan document, ready for the binder or your records system.<br>• <b>Duplicate a plan</b> — start the next occupancy from a finished one.</p>
-    <p>Free is a working tool, not a demo: 3 complete plans, every section, the fire-flow math, the worked example, and backup/restore are free forever. Your safety data is never paywalled.</p>
+    <p>Every section, the fire-flow math, the worked example, and backup/restore are included too. Your safety data is never paywalled.</p>
   </div>
   <div class="card">
-    <h3>$0.99 — once</h3>
-    <p>No subscription, no trial, no renewal. Pay once and Pro is yours on this Apple account for good.</p>
-    <button class="btn primary block mt" id="btn-buy2">Unlock Pro — $0.99</button>
-    <button class="btn block mt" id="btn-restore2">Restore purchase</button>
-    <p class="status-line" id="buy-status2"></p>
+    <h3>One price, everything included</h3>
+    <p>Pre-Incident Planner is a paid app, bought once at download. No subscription, no in-app purchases, nothing held back.</p>
   </div>
 </section>
 
@@ -600,9 +592,7 @@ function renderPlans(){
   const plans = S.plans.slice().sort((a,b)=>b.updated - a.updated)
     .filter(p=> !q || (p.name + ' ' + p.address).toLowerCase().indexOf(q) >= 0);
   $('plans-empty').classList.toggle('hidden', S.plans.length > 0);
-  $('plans-count').textContent = isPro
-    ? S.plans.length + (S.plans.length === 1 ? ' plan' : ' plans') + ' · Pro — unlimited'
-    : S.plans.length + ' of ' + FREE_PLAN_LIMIT + ' free plans used';
+  $('plans-count').textContent = S.plans.length + (S.plans.length === 1 ? ' plan' : ' plans') + ' · unlimited';
   plans.forEach(p=>{
     const f = fireFlow(p);
     const b = document.createElement('button');
@@ -719,7 +709,7 @@ $('pv-delete').addEventListener('click', ()=>{
 });
 $('pv-dup').addEventListener('click', ()=>{
   const p = planById(curPlanId); if(!p) return;
-  if(!isPro){ go('pro'); toast('Duplicating plans is part of Pro'); return; }
+  if(!isPro){ go('pro'); toast('Duplicating plans'); return; }
   const c = JSON.parse(JSON.stringify(p));
   c.id = uid(); c.created = Date.now(); c.updated = Date.now(); c.name = p.name + ' (copy)';
   S.plans.push(c); save(); curPlanId = c.id; renderPlanView(); window.scrollTo(0,0);
@@ -727,7 +717,7 @@ $('pv-dup').addEventListener('click', ()=>{
 });
 $('pv-pdf').addEventListener('click', ()=>{
   const p = planById(curPlanId); if(!p) return;
-  if(!isPro){ go('pro'); toast('PDF export is part of Pro'); return; }
+  if(!isPro){ go('pro'); toast('PDF export'); return; }
   exportPdf(p);
 });
 
@@ -983,65 +973,23 @@ function exportPdf(p){
 
 /* ================= entitlements, billing ================= */
 function applyEntitlement(){
-  const bought = (function(){ try{ return localStorage.getItem(LSPRO) === '1'; }catch(e){ return false; } })();
-  isPro = bought;
+  isPro = true; /* UNLOCKED full edition (2026-12-24): paid-upfront build, entitlement pinned — no IAP exists in this app */
 }
 function setBuyStatus(msg){
   ['buy-status','buy-status2'].forEach(id=>{ const el = $(id); if(el) el.textContent = msg; });
 }
 function renderMore(){
   const card = $('pro-state-card');
-  if(isPro){
-    $('pro-state-title').textContent = 'Pre-Incident Planner Pro is ON';
-    $('pro-state-sub').textContent = 'Unlimited plans, PDF export and duplication are on. Thank you for supporting the app.';
-    $('pro-buy-row').classList.add('hidden');
-  } else {
-    $('pro-state-title').textContent = 'Pre-Incident Planner is Free';
-    $('pro-state-sub').textContent = 'Pro adds unlimited plans, PDF export and plan duplication — $0.99 once, no subscription.';
-    $('pro-buy-row').classList.remove('hidden');
-  }
+  $('pro-state-title').textContent = 'Everything is included';
+  $('pro-state-sub').textContent = 'Unlimited plans, PDF export and duplication are all included in this paid edition. Thank you for supporting the app.';
+  const row = $('pro-buy-row'); if(row) row.classList.add('hidden');
   if(document.activeElement !== $('dept-name')) $('dept-name').value = S.settings.dept || '';
   applyTheme();
 }
-function buyPro(){
-  setBuyStatus('Opening the App Store…');
-  if(window.BillingBridge){ try{ BillingBridge.buy(); return; }catch(e){} }
-  setBuyStatus('Purchases run in the installed app through the App Store — this preview cannot check out.');
-}
-function restorePro(){
-  setBuyStatus('Checking the App Store…');
-  if(window.BillingBridge){ try{ BillingBridge.restore(); return; }catch(e){} }
-  setBuyStatus('Restore runs in the installed app through the App Store.');
-}
-window.__onPurchase = function(ok){
-  if(ok){ try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
-    applyEntitlement(); setBuyStatus('Pro is on — thank you.'); renderMore(); toast('Pro unlocked');
-  } else setBuyStatus('Purchase did not complete — nothing was charged.');
-};
-window.__onRestore = function(found){
-  if(found){ try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
-    applyEntitlement(); setBuyStatus('Purchase restored — Pro is on.'); renderMore(); toast('Pro restored');
-  } else setBuyStatus('No earlier purchase found on this Apple account.');
-};
-window.__onBilling = function(s){
-  try{
-    const b = (typeof s === 'string') ? JSON.parse(s) : s;
-    if(!b) return;
-    if(b.owned){
-      const was = isPro;
-      try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
-      applyEntitlement(); renderMore();
-      if(!was) setBuyStatus('Pro is on — thank you.');
-      return;
-    }
-    if(b.status === 'ready') setBuyStatus('App Store is ready' + (b.price ? ' — Pro is ' + b.price + ', one time.' : '.'));
-    else if(b.status === 'unavailable') setBuyStatus('App Store billing is unavailable on this device right now.');
-  }catch(e){}
-};
-$('btn-buy').addEventListener('click', buyPro);
-$('btn-buy2').addEventListener('click', buyPro);
-$('btn-restore').addEventListener('click', restorePro);
-$('btn-restore2').addEventListener('click', restorePro);
+/* UNLOCKED full edition: buy/restore buttons and the purchase path do not exist in this build. */
+window.__onPurchase = function(ok){};
+window.__onRestore = function(found){};
+window.__onBilling = function(s){ /* UNLOCKED full edition: no IAP; billing callbacks are inert. */ };
 
 /* ================= More: dept, theme, data ================= */
 $('row-guide').addEventListener('click', ()=>go('guide'));
